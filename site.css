@@ -19,7 +19,7 @@ h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:25px}p{margin:0;text-wrap:prett
 .sign label{font-weight:700;display:block;margin-bottom:8px}.sign .r{display:flex;flex-wrap:wrap;gap:10px}
 .sign input[type=email]{flex:1 1 230px;min-height:54px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:18px Figtree,sans-serif;padding:0 16px}.sign input::placeholder{color:#5D6582}
 .sign .fine{font-size:16px;margin-top:12px}.sign .fine a{color:var(--ink)}.hp{position:absolute;left:-9999px}
-.formmsg{font-weight:700;margin-top:10px}.formmsg:empty{display:none}.formmsg.bad{background:#fff;border-left:6px solid var(--redd);padding:10px 14px}
+.formmsg a{color:inherit}.formmsg{font-weight:700;margin-top:10px}.formmsg:empty{display:none}.formmsg.bad{background:#fff;border-left:6px solid var(--redd);padding:10px 14px}
 .demo{background:#fff;border:4px solid var(--ink);border-radius:20px;overflow:hidden}.demo .b{padding:10px 10px 0}.demo .lit{display:none}.demo.on .lit{display:block}.demo.on .dark{display:none}
 .demo .bar{background:var(--ink);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.demo .bar p{flex:1 1 200px;font-weight:600;font-size:17px;line-height:1.35}.demo .btn{background:var(--cream);border-color:var(--cream);color:var(--ink);min-height:48px}.demo.on .btn{background:var(--yellow);border-color:var(--yellow)}
 .three{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.three figure{margin:0 0 18px;border:3px solid var(--ink);border-radius:16px;overflow:hidden;padding:6px 6px 0;background:#fff}.three p{margin-top:8px}
