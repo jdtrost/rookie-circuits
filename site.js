@@ -29,9 +29,8 @@ function wire(form,url,done,name){
     send(url,v).then(function(check){mem.set(v);if(!check){track(name);return done(v)}
       btn.textContent=label;say(msg,'One more step: ');var a=document.createElement('a');a.href=check;a.target='_blank';a.rel='noopener';a.textContent='finish signing up in a new tab';msg.append(a,'. It\u2019s a quick check that you\u2019re a person.');a.focus();
       a.addEventListener('click',function(){track(name+'-check');setTimeout(function(){done(v,1)},400)})}).catch(function(x){btn.disabled=false;btn.textContent=label;say(msg,x&&x.refused?'That address wasn\u2019t accepted. Check it, or try another one.':'That didn\u2019t go through. Check your connection and try again.',1)})})}
-document.querySelectorAll('form[data-form=guide]').forEach(function(f){wire(f,link(C.guideForm),function(){location.href=f.dataset.next},'signup')});
-document.querySelectorAll('form[data-form=whats-inside]').forEach(function(f){wire(f,link(C.whatsInsideForm),function(){location.href=f.dataset.next},'signup-whats-inside')});
-document.querySelectorAll('form[data-form=whats-inside]').forEach(function(f){wire(f,link(C.whatsInsideForm),function(){location.href=f.dataset.next},'signup-whats-inside')});
+// A form for another guide names its config.js entry in data-list and its visitor-count event in data-track.
+document.querySelectorAll('form[data-form=guide]').forEach(function(f){wire(f,link(C[f.dataset.list||'guideForm']),function(){location.href=f.dataset.next},f.dataset.track||'signup')});
 var r=$('form[data-form=founding]');
 if(r){var known=mem.get(),i=$('input[type=email]',r);if(known){i.value=known}
   $('button',r).addEventListener('click',function(){track('reserve-click')});
