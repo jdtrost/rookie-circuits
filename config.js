@@ -5,7 +5,7 @@ window.ROOKIE = {
   // Kit form 2, "Founding spot". A different number.
   foundingForm: "10374323",
   // Kit form 3, "What's Inside". A different number.
-  whatsInsideForm: "",
+  whatsInsideForm: "10380041",
   // Optional visitor counts from goatcounter.com. Just the code, for example "rookiecircuits"
   goatcounter: "",
   // Contact address shown on the privacy page
