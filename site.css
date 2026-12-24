@@ -37,4 +37,6 @@ footer{padding:34px 0;font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:1
 .box{background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:26px}.saved{background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:26px;font-weight:700;font-size:20px}
 .doc{max-width:720px;margin:auto;padding:24px 24px 72px}.doc h1{font-size:46px;margin:34px 0 10px}.doc h2{font-size:26px;margin:34px 0 8px}.doc p+p{margin-top:12px}
 @media(max-width:860px){section{padding:56px 0}.hero{padding-bottom:52px}.hero .g,.guide .g,.par .g,.faq .g,.offer{grid-template-columns:minmax(0,1fr);gap:34px}.three{grid-template-columns:minmax(0,1fr);max-width:520px}.end .g,.ty .g{grid-template-columns:minmax(0,1fr)}.end .bl,.ty .bl{display:none}.sign .btn{width:100%}.hero .g{margin-top:22px}}
+.more .g{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:center}.more img,.cover img{width:100%;height:auto;border:3px solid var(--ink);border-radius:14px}.cover{max-width:420px;margin:auto}.hero h1.long{font-size:clamp(36px,4.6vw,56px)}.pages figure{padding:0}.pages img{width:100%;height:auto}
+@media(max-width:860px){.more .g{grid-template-columns:minmax(0,1fr);gap:28px}.more img{max-width:220px}.cover{max-width:280px;margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
