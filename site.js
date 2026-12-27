@@ -31,10 +31,7 @@ function wire(form,url,done,name){
       a.addEventListener('click',function(){track(name+'-check');setTimeout(function(){done(v,1)},400)})}).catch(function(x){btn.disabled=false;btn.textContent=label;say(msg,x&&x.refused?'That address wasn\u2019t accepted. Check it, or try another one.':'That didn\u2019t go through. Check your connection and try again.',1)})})}
 // A form for another guide names its config.js entry in data-list and its visitor-count event in data-track.
 document.querySelectorAll('form[data-form=guide]').forEach(function(f){wire(f,link(C[f.dataset.list||'guideForm']),function(){location.href=f.dataset.next},f.dataset.track||'signup')});
-var r=$('form[data-form=founding]');
-if(r){var known=mem.get(),i=$('input[type=email]',r);if(known){i.value=known}
-  $('button',r).addEventListener('click',function(){track('reserve-click')});
-  wire(r,link(C.foundingForm),function(v,check){var ok=document.createElement('p');ok.className='saved';ok.tabIndex=-1;ok.textContent=check?'Finish the check in the other tab, and you\u2019re on the founding list.':'You\u2019re on the founding list. We\u2019ll email '+v+' when spots open.';r.replaceWith(ok);ok.focus()},'reserve-saved')}
+document.querySelectorAll('a[href$="/buy"]').forEach(function(a){a.addEventListener('click',function(){track('buy-click')})});
 var p=$('#power');
 if(p)p.addEventListener('click',function(){var on=p.getAttribute('aria-pressed')!=='true';p.setAttribute('aria-pressed',on);p.textContent=on?'Turn power off':'Turn power on';$('#demo').classList.toggle('on',on);$('#demosay').textContent=on?'It works! Current flows all the way around the loop.':'This is Circuit 1 from the guide. Go ahead, switch it on.'});
 var c=$('#contact');if(c&&C.contactEmail){c.textContent=' You can also write to '+C.contactEmail+'.'}
