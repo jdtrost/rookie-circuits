@@ -186,7 +186,7 @@ function start(){stop();codeErr='';let q;try{q=parse(S.code)}catch(e){codeErr=`L
  const pins=q.filter(c=>c[0]=='tone').map(c=>c[1]);if(pins.length&&!pins.includes(8)){codeErr=`Your code plays on pin ${pins[0]}, but the buzzer is wired to pin 8.`;return}
  if(!pins.length){codeErr='This buzzer needs tone() to make a sound. HIGH only makes it click.';return}
  let i=0,count=0;const ds=q.filter(c=>c[0]=='delay').map(c=>c[1]),fr=new Set(q.filter(c=>c[0]=='tone').map(c=>c[2]));
- const go=()=>{for(let g=0;g<99;g++){const c=q[i%q.length];i++;if(c[0]=='tone'){beep=c[2];count++;sound(beep)}if(c[0]=='noTone'){beep=0;sound(0)}if(c[0]=='delay'){if(count>=2&&!S.done[2]){S.done[2]=1;save();render()}else if(count>=2){if(Math.max(...ds)<=150)S.brk.fast=1;if(fr.size>1)S.brk.siren=1;save();side()}paint();run=setTimeout(go,Math.max(20,Math.min(5000,c[1])));return}}};go()}
+ const go=()=>{for(let g=0;g<99;g++){const c=q[i%q.length];i++;if(c[0]=='tone'){beep=c[2];count++;sound(beep)}if(c[0]=='noTone'){beep=0;sound(0)}if(c[0]=='delay'){if(count>=2&&!S.done[2]){S.done[2]=1;try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'circuit-3-done',title:'Circuit 3 done',event:true})}catch(e){}save();render()}else if(count>=2){if(Math.max(...ds)<=150)S.brk.fast=1;if(fr.size>1)S.brk.siren=1;save();side()}paint();run=setTimeout(go,Math.max(20,Math.min(5000,c[1])));return}}};go()}
 /* ---- state ---- */
 function result(){if(!power)return{i:[]};return solve(allParts(),pressed,false)}
 function check(){
@@ -260,4 +260,4 @@ addEventListener('keydown',e=>{if(e.key==' '&&S.m==1&&power&&!pressed&&!/INPUT|T
 addEventListener('keyup',e=>{if(e.key==' '&&pressed){pressed=false;render()}});
 render();
 window.__lab={get S(){return S},snap:()=>$('bench').innerHTML};
-}</script></body></html>
+}</script><script src="../config.js"></script><script src="../site.js"></script></body></html>

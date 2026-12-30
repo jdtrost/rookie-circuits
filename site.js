@@ -33,6 +33,6 @@ function wire(form,url,done,name){
 document.querySelectorAll('form[data-form=guide]').forEach(function(f){wire(f,link(C[f.dataset.list||'guideForm']),function(){location.href=f.dataset.next},f.dataset.track||'signup')});
 document.querySelectorAll('a[href$="/buy"]').forEach(function(a){a.addEventListener('click',function(){track('buy-click')})});
 var p=$('#power');
-if(p)p.addEventListener('click',function(){var on=p.getAttribute('aria-pressed')!=='true';p.setAttribute('aria-pressed',on);p.textContent=on?'Turn power off':'Turn power on';$('#demo').classList.toggle('on',on);$('#demosay').textContent=on?'It works! Current flows all the way around the loop.':'This is Circuit 1 from the guide. Go ahead, switch it on.'});
+if(p&&$('#demo'))p.addEventListener('click',function(){var on=p.getAttribute('aria-pressed')!=='true';p.setAttribute('aria-pressed',on);p.textContent=on?'Turn power off':'Turn power on';$('#demo').classList.toggle('on',on);$('#demosay').textContent=on?'It works! Current flows all the way around the loop.':'This is Circuit 1 from the guide. Go ahead, switch it on.'});
 var c=$('#contact');if(c&&C.contactEmail){c.textContent=' You can also write to '+C.contactEmail+'.'}
 })();
