@@ -9,7 +9,7 @@ window.ROOKIE = {
   // Kit form for "Electronics Teardown". A different number.
   teardownForm: "10391844",
   // Optional visitor counts from goatcounter.com. Just the code, for example "rookiecircuits"
-  goatcounter: "",
+  goatcounter: "rookiecircuits",
   // Contact address shown on the privacy page
   contactEmail: "hello@rookiecircuits.com"
 };
