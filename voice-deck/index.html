@@ -30,7 +30,6 @@
 <h3>The single wires</h3>
 <div class="tw"><table><thead><tr><th scope="col">Pin on the carrier</th><th scope="col">Goes to</th></tr></thead><tbody><tr><td>D5</td><td>SD on the microphone</td></tr><tr><td>D6</td><td>DIN on the amp</td></tr><tr><td>D7</td><td>One end of the 220 Ω resistor. The other end goes to the long leg of the LED.</td></tr><tr><td>GND next to RST</td><td>L/R on the microphone</td></tr><tr><td>GND next to VIN</td><td>Short leg of the LED</td></tr></tbody></table></div>
 <p>On the microphone, SD means serial data. It has nothing to do with a memory card.</p>
-<figure><img src="../img/voice-deck-pins.webp" width="1200" height="1054" loading="lazy" alt="Close-up of the Nano ESP32 in its carrier, with cables in all four Grove ports and single wires in D7, D6, D5 and both GND sockets"><figcaption>On the right side from the top: D7 (pink), D6 (yellow), D5 (gray) and GND (blue). The black wire on the left is the LED’s GND.</figcaption></figure>
 
 <h2 id="code">Upload the code</h2>
 <ol><li>In the Arduino IDE, open Boards Manager and install <b>Arduino ESP32 Boards</b>.</li><li>Choose <b>Tools &gt; Board &gt; Arduino Nano ESP32</b>.</li><li>Choose <b>Tools &gt; Pin Numbering &gt; By GPIO number (legacy)</b>. The code won’t compile without this setting.</li><li>Leave <b>Partition Scheme</b> on <b>With FAT partition</b>, the default. That’s where recordings are saved.</li><li>Open the sketch, plug in the board and upload it.</li></ol>
