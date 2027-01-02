@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Voice Deck: an Arduino voice recorder and voice changer | Rookie Circuits</title><meta name="description" content="Build a voice recorder that plays you back as a chipmunk or a giant. Parts list, wiring diagram and full Arduino code for the Nano ESP32. No signup."><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://rookiecircuits.com/voice-deck/"><meta property="og:type" content="article"><meta property="og:title" content="Voice Deck: an Arduino voice recorder and voice changer"><meta property="og:description" content="Build a voice recorder that plays you back as a chipmunk or a giant. Parts list, wiring diagram and full Arduino code for the Nano ESP32. No signup."><meta property="og:image" content="https://rookiecircuits.com/img/voice-deck-share.jpg"><meta property="og:url" content="https://rookiecircuits.com/voice-deck/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><link rel="stylesheet" href="../site.css">
+<style>
+.post{max-width:860px;margin:auto;padding:64px 24px 76px}.post h2{font-size:clamp(28px,3.6vw,38px);margin:60px 0 14px}.post h2:first-child{margin-top:0}.post h3{margin:32px 0 8px;font-size:23px}.post p+p,.post figure+p,.post .tw+p,.post pre+p{margin-top:14px}.post li+li{margin-top:8px}.post ul,.post ol{margin:14px 0;padding-left:26px}
+.post figure{margin:24px 0}.post figure img{width:100%;height:auto;border:3px solid var(--ink);border-radius:16px}.post figcaption{font-size:16px;color:var(--muted);margin-top:8px}.pan{overflow-x:auto}
+.tw{overflow-x:auto;margin:18px 0}.post table{border-collapse:collapse;width:100%;font-size:17px}.post th,.post td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:2px solid var(--line)}.post th{border-bottom-color:var(--ink)}
+.post pre{background:var(--ink);color:#fff;border-radius:16px;padding:20px;overflow:auto;font:15px/1.5 ui-monospace,Consolas,Menlo,monospace;margin:18px 0;tab-size:2}.post pre.full{max-height:560px}.post :not(pre)>code{font:.92em ui-monospace,Consolas,Menlo,monospace;background:var(--cream);padding:2px 5px;border-radius:5px}
+.note{background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:18px 22px;margin:22px 0}.photo img{width:100%;height:auto;border:4px solid var(--ink);border-radius:20px}
+@media(max-width:860px){.pan img{min-width:760px}.post{padding-top:48px}}
+</style></head><body>
+<header class="hero"><div class="w"><a class="logo" href="../index.html"><svg role="img" aria-label="Rookie Circuits" xmlns="http://www.w3.org/2000/svg" viewBox="-24 -138 811.04 162"><g transform="translate(-26 -130)"><path d="M47.3 44A50 50 0 0 1 132.7 44Z" fill="#F0402F"/><path d="M57.3 43.5H142.7A50 50 0 0 1 149 60.5H51A50 50 0 0 1 57.3 43.5Z" fill="#F0402F"/><path d="M41 60H139A50 50 0 0 1 140 70V112H40V70A50 50 0 0 1 41 60Z" fill="#F0402F"/><rect x="30" y="110" width="120" height="18" rx="5" fill="#C22A1C"/><path d="M60 38A38 38 0 0 1 78 28" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><ellipse cx="72" cy="78" rx="8" ry="11" fill="#17203D"/><circle cx="75" cy="74" r="3" fill="#FFFFFF"/><ellipse cx="108" cy="78" rx="8" ry="11" fill="#17203D"/><circle cx="111" cy="74" r="3" fill="#FFFFFF"/><path d="M80 95Q90 104 100 95" fill="none" stroke="#17203D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M155.7 -22V-44.54V-70.58H167.85L168.12 -54.11H169.96Q170.61 -60.55 172.4 -64.37Q174.2 -68.18 177.55 -69.93Q180.91 -71.68 185.88 -71.68Q186.62 -71.68 187.54 -71.63Q188.46 -71.59 189.65 -71.4L189.1 -55.58Q187.63 -56.32 185.93 -56.55Q184.22 -56.78 182.94 -56.78Q179.35 -56.78 176.73 -55.4Q174.1 -54.02 172.59 -51.16Q171.07 -48.31 170.61 -43.99V-22ZM216.09 -20.71Q208.73 -20.71 203.07 -23.56Q197.42 -26.42 194.2 -32.12Q190.98 -37.82 190.98 -46.38Q190.98 -54.94 194.2 -60.59Q197.42 -66.25 203.12 -69.06Q208.82 -71.86 216.18 -71.86Q223.54 -71.86 229.25 -69.01Q234.95 -66.16 238.17 -60.5Q241.39 -54.84 241.39 -46.29Q241.39 -37.55 238.08 -31.84Q234.77 -26.14 229.02 -23.43Q223.27 -20.71 216.09 -20.71ZM216.55 -31.48Q219.86 -31.48 222.07 -32.99Q224.28 -34.51 225.38 -37.64Q226.49 -40.77 226.49 -45.37Q226.49 -50.24 225.29 -53.6Q224.1 -56.96 221.75 -58.75Q219.4 -60.55 215.72 -60.55Q212.6 -60.55 210.34 -59.03Q208.09 -57.51 206.98 -54.38Q205.88 -51.26 205.88 -46.56Q205.88 -39.02 208.69 -35.25Q211.49 -31.48 216.55 -31.48ZM269.4 -20.71Q262.04 -20.71 256.38 -23.56Q250.72 -26.42 247.5 -32.12Q244.28 -37.82 244.28 -46.38Q244.28 -54.94 247.5 -60.59Q250.72 -66.25 256.42 -69.06Q262.13 -71.86 269.49 -71.86Q276.85 -71.86 282.55 -69.01Q288.26 -66.16 291.48 -60.5Q294.7 -54.84 294.7 -46.29Q294.7 -37.55 291.38 -31.84Q288.07 -26.14 282.32 -23.43Q276.57 -20.71 269.4 -20.71ZM269.86 -31.48Q273.17 -31.48 275.38 -32.99Q277.58 -34.51 278.69 -37.64Q279.79 -40.77 279.79 -45.37Q279.79 -50.24 278.6 -53.6Q277.4 -56.96 275.05 -58.75Q272.71 -60.55 269.03 -60.55Q265.9 -60.55 263.65 -59.03Q261.39 -57.51 260.29 -54.38Q259.18 -51.26 259.18 -46.56Q259.18 -39.02 261.99 -35.25Q264.8 -31.48 269.86 -31.48ZM300.34 -22V-88.33H314.88V-51.72Q317.55 -53.65 319.89 -55.86Q322.24 -58.06 324.22 -60.46Q326.2 -62.85 327.81 -65.38Q329.42 -67.91 330.61 -70.58H347.54Q346.34 -66.99 344.23 -63.45Q342.11 -59.9 339.08 -56.91Q336.04 -53.92 331.85 -51.81Q327.67 -49.69 322.42 -48.96V-47.3Q329.05 -48.59 333.33 -47.35Q337.6 -46.1 340.18 -43.34Q342.76 -40.58 344.14 -36.9Q345.52 -33.22 346.44 -29.64L348.37 -22H332.27L331.35 -26.6Q330.43 -31.11 329.19 -34.33Q327.94 -37.55 325.64 -39.34Q323.34 -41.14 319.02 -41.14H314.88V-22ZM353 -22V-70.58H367.82V-22ZM360.46 -77.38Q356.22 -77.38 353.97 -79.18Q351.72 -80.97 351.72 -84.28Q351.72 -87.78 353.97 -89.57Q356.22 -91.37 360.46 -91.37Q364.78 -91.37 367.03 -89.57Q369.29 -87.78 369.29 -84.38Q369.29 -80.97 367.03 -79.18Q364.78 -77.38 360.46 -77.38ZM399.41 -20.71Q393.34 -20.71 388.55 -22.32Q383.77 -23.93 380.41 -27.06Q377.05 -30.19 375.3 -34.79Q373.56 -39.39 373.56 -45.37Q373.56 -51.16 375.26 -56.04Q376.96 -60.92 380.13 -64.46Q383.31 -68 387.95 -69.93Q392.6 -71.86 398.4 -71.86Q404.28 -71.86 408.75 -69.98Q413.21 -68.09 416.11 -64.41Q419 -60.73 420.38 -55.44Q421.76 -50.15 421.3 -43.34L383.31 -43.07V-50.8L412.84 -51.07L407.6 -47.48Q408.24 -52.08 407.04 -54.98Q405.85 -57.88 403.55 -59.21Q401.25 -60.55 398.58 -60.55Q395.36 -60.55 392.92 -58.8Q390.48 -57.05 389.1 -53.74Q387.72 -50.43 387.72 -45.64Q387.72 -38.1 390.99 -34.7Q394.26 -31.29 399.32 -31.29Q401.8 -31.29 403.46 -31.98Q405.11 -32.67 406.17 -33.73Q407.23 -34.79 407.83 -36.08Q408.42 -37.36 408.79 -38.56L421.67 -35.8Q420.94 -32.4 419.33 -29.64Q417.72 -26.88 415 -24.85Q412.29 -22.83 408.47 -21.77Q404.65 -20.71 399.41 -20.71ZM467.74 -20.71Q461.49 -20.71 456.7 -22.46Q451.92 -24.21 448.7 -27.47Q445.48 -30.74 443.78 -35.34Q442.08 -39.94 442.08 -45.64Q442.08 -51.53 443.78 -56.32Q445.48 -61.1 448.7 -64.6Q451.92 -68.09 456.61 -69.98Q461.3 -71.86 467.38 -71.86Q473.45 -71.86 477.86 -69.93Q482.28 -68 485.09 -64.5Q487.89 -61.01 488.9 -56.41L475.2 -51.81Q474.92 -54.84 473.72 -56.78Q472.53 -58.71 470.64 -59.58Q468.76 -60.46 466.55 -60.46Q464.25 -60.46 462.5 -59.54Q460.75 -58.62 459.56 -56.78Q458.36 -54.94 457.72 -52.31Q457.07 -49.69 457.07 -46.29Q457.07 -41.41 458.31 -38.15Q459.56 -34.88 461.99 -33.22Q464.43 -31.57 467.93 -31.57Q471.52 -31.57 473.54 -33.04Q475.56 -34.51 476.48 -36.67Q477.4 -38.84 477.59 -40.95L490.47 -38.1Q490.1 -34.7 488.67 -31.52Q487.25 -28.35 484.49 -25.91Q481.73 -23.47 477.63 -22.09Q473.54 -20.71 467.74 -20.71ZM494.37 -22V-70.58H509.18V-22ZM501.82 -77.38Q497.59 -77.38 495.33 -79.18Q493.08 -80.97 493.08 -84.28Q493.08 -87.78 495.33 -89.57Q497.59 -91.37 501.82 -91.37Q506.14 -91.37 508.4 -89.57Q510.65 -87.78 510.65 -84.38Q510.65 -80.97 508.4 -79.18Q506.14 -77.38 501.82 -77.38ZM517.68 -22V-44.54V-70.58H529.82L530.1 -54.11H531.94Q532.58 -60.55 534.38 -64.37Q536.17 -68.18 539.53 -69.93Q542.89 -71.68 547.86 -71.68Q548.59 -71.68 549.51 -71.63Q550.43 -71.59 551.63 -71.4L551.08 -55.58Q549.6 -56.32 547.9 -56.55Q546.2 -56.78 544.91 -56.78Q541.32 -56.78 538.7 -55.4Q536.08 -54.02 534.56 -51.16Q533.04 -48.31 532.58 -43.99V-22ZM578.62 -20.71Q572.36 -20.71 567.58 -22.46Q562.8 -24.21 559.58 -27.47Q556.36 -30.74 554.65 -35.34Q552.95 -39.94 552.95 -45.64Q552.95 -51.53 554.65 -56.32Q556.36 -61.1 559.58 -64.6Q562.8 -68.09 567.49 -69.98Q572.18 -71.86 578.25 -71.86Q584.32 -71.86 588.74 -69.93Q593.16 -68 595.96 -64.5Q598.77 -61.01 599.78 -56.41L586.07 -51.81Q585.8 -54.84 584.6 -56.78Q583.4 -58.71 581.52 -59.58Q579.63 -60.46 577.42 -60.46Q575.12 -60.46 573.38 -59.54Q571.63 -58.62 570.43 -56.78Q569.24 -54.94 568.59 -52.31Q567.95 -49.69 567.95 -46.29Q567.95 -41.41 569.19 -38.15Q570.43 -34.88 572.87 -33.22Q575.31 -31.57 578.8 -31.57Q582.39 -31.57 584.42 -33.04Q586.44 -34.51 587.36 -36.67Q588.28 -38.84 588.46 -40.95L601.34 -38.1Q600.98 -34.7 599.55 -31.52Q598.12 -28.35 595.36 -25.91Q592.6 -23.47 588.51 -22.09Q584.42 -20.71 578.62 -20.71ZM621.9 -20.71Q613.25 -20.71 608.88 -26.55Q604.51 -32.4 604.51 -44.36V-70.58H619.41V-46.29Q619.41 -39.48 621.44 -36.12Q623.46 -32.76 627.6 -32.76Q630.08 -32.76 631.88 -34.01Q633.67 -35.25 634.91 -37.5Q636.16 -39.76 636.75 -42.7Q637.35 -45.64 637.35 -49.14V-70.58H652.16V-41.69V-22H640.39L640.11 -37H638.27Q636.89 -31.29 634.82 -27.66Q632.75 -24.02 629.62 -22.37Q626.5 -20.71 621.9 -20.71ZM660.57 -22V-70.58H675.38V-22ZM668.02 -77.38Q663.79 -77.38 661.54 -79.18Q659.28 -80.97 659.28 -84.28Q659.28 -87.78 661.54 -89.57Q663.79 -91.37 668.02 -91.37Q672.35 -91.37 674.6 -89.57Q676.86 -87.78 676.86 -84.38Q676.86 -80.97 674.6 -79.18Q672.35 -77.38 668.02 -77.38ZM702.84 -20.8Q694.28 -20.8 690.23 -25.36Q686.18 -29.91 686.18 -39.94V-58.98H679.28L679.56 -70.48H684.53Q687.47 -70.58 688.99 -71.4Q690.51 -72.23 690.88 -74.53L692.07 -81.34H700.44V-70.58H712.13V-58.52H700.44V-40.58Q700.44 -37.46 701.96 -35.98Q703.48 -34.51 706.61 -34.51Q708.36 -34.51 709.92 -34.88Q711.48 -35.25 712.5 -35.89V-22.18Q709.55 -21.26 707.11 -21.03Q704.68 -20.8 702.84 -20.8ZM738.11 -20.71Q733.23 -20.71 729.28 -21.59Q725.32 -22.46 722.38 -24.12Q719.43 -25.77 717.55 -28.12Q715.66 -30.46 714.92 -33.32L725.96 -38.19Q726.61 -36.63 728.22 -35.02Q729.83 -33.41 732.54 -32.4Q735.26 -31.38 739.12 -31.38Q742.8 -31.38 744.87 -32.44Q746.94 -33.5 746.94 -35.52Q746.94 -37 745.79 -37.87Q744.64 -38.74 742.34 -39.43Q740.04 -40.12 736.64 -40.77Q733.14 -41.5 729.55 -42.47Q725.96 -43.44 722.84 -45.14Q719.71 -46.84 717.82 -49.65Q715.94 -52.45 715.94 -56.78Q715.94 -61.28 718.33 -64.64Q720.72 -68 725.46 -69.93Q730.2 -71.86 737 -71.86Q743.08 -71.86 747.68 -70.3Q752.28 -68.74 755.36 -65.84Q758.44 -62.94 759.64 -58.89L747.77 -54.66Q747.31 -56.68 745.88 -58.16Q744.46 -59.63 742.29 -60.41Q740.13 -61.19 737.19 -61.19Q733.6 -61.19 731.62 -60.09Q729.64 -58.98 729.64 -57.14Q729.64 -55.67 730.98 -54.71Q732.31 -53.74 734.8 -53.1Q737.28 -52.45 740.68 -51.72Q744.27 -50.98 747.81 -50.01Q751.36 -49.05 754.25 -47.44Q757.15 -45.83 758.85 -43.21Q760.56 -40.58 760.56 -36.44Q760.56 -31.57 757.98 -28.03Q755.4 -24.48 750.39 -22.6Q745.38 -20.71 738.11 -20.71Z" fill="#17203D"/></svg></a><div class="g"><div><h1 class="long">Build a Voice Deck: record your voice, then change it</h1>
+<p class="sub">Hold the red button and talk. Press the green button to hear it back. Turn the knob to sound like a chipmunk or a giant.</p><div class="acts"><a class="btn" href="#wiring">See the wiring</a><a class="btn alt" href="VoiceDeck.ino" download data-goatcounter-click="download-voice-deck-code" data-goatcounter-title="Voice Deck code download">Download the code</a></div><p class="fine" style="margin-top:14px">Arduino Nano ESP32. No soldering or breadboard. No email or account needed.</p></div>
+<div class="photo"><img src="../img/voice-deck-parts.webp" width="1200" height="1429" alt="The Voice Deck laid out on a wooden table: an Arduino Nano ESP32 wired to a red and green button board, a knob, a microphone, an amp, a speaker and a red LED"></div></div></div></header>
+<main><article class="post">
+<h2>What it does</h2>
+<p>The Voice Deck records up to two minutes of sound and saves it on the Arduino board, so your recording is still there after you unplug it. Each new recording replaces the last one.</p>
+<p>The knob changes the playback speed from half speed to double speed. Slower playback sounds lower and faster playback sounds higher. You can turn the knob while it plays. The idea comes from the tape recorder in <i>Home Alone 2</i>, which did the same thing with a cassette.</p>
+
+<h2>Parts</h2>
+<ul><li>Arduino Nano ESP32, with header pins</li><li>Arduino Nano Connector Carrier</li><li>USB-C cable that carries data</li><li>Grove Dual Button, with a red cap and a green cap</li><li>Grove rotary angle sensor, which is the speed knob</li><li>INMP441 microphone board, with header pins</li><li>MAX98357A amp board with a speaker</li><li>Red LED and a 220 Ω resistor</li><li>Two 4-wire Grove cables, for the buttons and the knob</li><li>Two Grove-to-jumper cables, for the microphone and the amp</li><li>Jumper wires to reach the microphone, amp and LED</li></ul>
+<p>The microphone and amp need jumper ends that fit your boards. Ours uses socket ends on the microphone’s pins. The amp came with its own cable, and we joined that to the Grove cable.</p>
+
+<h2 id="wiring">Wire it up</h2>
+<div class="note"><p><b>Before you start:</b> Unplug the USB cable and slide the voltage switch on the carrier to 3.3V. If anything gets warm later, unplug it right away and check for a wire in the wrong place.</p></div>
+<figure><div class="pan" tabindex="0" role="region" aria-label="Wiring diagram"><img src="../img/voice-deck-wiring.png" width="2400" height="1760" alt="Wiring diagram for the Voice Deck. Every connection is listed in the two tables below."></div><figcaption><a href="../img/voice-deck-wiring.png">Open the diagram full size</a></figcaption></figure>
+<h3>The four Grove ports</h3>
+<p>Press the Nano into the carrier first, then plug in these four cables. Red is power and black is ground in all of them.</p>
+<div class="tw"><table><thead><tr><th scope="col">Port on the carrier</th><th scope="col">Goes to</th><th scope="col">Yellow wire</th><th scope="col">White wire</th></tr></thead><tbody><tr><td>A0/A1</td><td>Dual Button</td><td>Red button</td><td>Green button</td></tr><tr><td>A2/A3</td><td>Speed knob</td><td>Knob</td><td>Not used</td></tr><tr><td>SCL/SDA</td><td>Microphone: red to VDD, black to GND</td><td>SCK</td><td>WS</td></tr><tr><td>RX/TX</td><td>Amp: red to V, black to G</td><td>LRC</td><td>BCL</td></tr></tbody></table></div>
+<h3>The single wires</h3>
+<div class="tw"><table><thead><tr><th scope="col">Pin on the carrier</th><th scope="col">Goes to</th></tr></thead><tbody><tr><td>D5</td><td>SD on the microphone</td></tr><tr><td>D6</td><td>DIN on the amp</td></tr><tr><td>D7</td><td>One end of the 220 Ω resistor. The other end goes to the long leg of the LED.</td></tr><tr><td>GND next to RST</td><td>L/R on the microphone</td></tr><tr><td>GND next to VIN</td><td>Short leg of the LED</td></tr></tbody></table></div>
+<p>On the microphone, SD means serial data. It has nothing to do with a memory card.</p>
+<figure><img src="../img/voice-deck-pins.webp" width="1200" height="1054" loading="lazy" alt="Close-up of the Nano ESP32 in its carrier, with cables in all four Grove ports and single wires in D7, D6, D5 and both GND sockets"><figcaption>On the right side from the top: D7 (pink), D6 (yellow), D5 (gray) and GND (blue). The black wire on the left is the LED’s GND.</figcaption></figure>
+
+<h2 id="code">Upload the code</h2>
+<ol><li>In the Arduino IDE, open Boards Manager and install <b>Arduino ESP32 Boards</b>.</li><li>Choose <b>Tools &gt; Board &gt; Arduino Nano ESP32</b>.</li><li>Choose <b>Tools &gt; Pin Numbering &gt; By GPIO number (legacy)</b>. The code won’t compile without this setting.</li><li>Leave <b>Partition Scheme</b> on <b>With FAT partition</b>, the default. That’s where recordings are saved.</li><li>Open the sketch, plug in the board and upload it.</li></ol>
+<p>You don’t need to install any libraries. When it’s ready, the Voice Deck beeps and the red light flashes three times. Hold red and talk, let go, and wait for the high beep that means it saved. Then press green.</p>
+<div class="acts"><a class="btn" href="VoiceDeck.ino" download data-goatcounter-click="download-voice-deck-code">Download VoiceDeck.ino</a><button class="btn alt" id="copy" type="button">Copy the code</button></div>
+<pre class="full" tabindex="0" aria-label="Voice Deck code"><code id="src">/*
+  Voice Deck  (Grove version: no breadboard, no SD card)
+  ------------------------------------------------------
+  Board:   Arduino Nano ESP32 on the Arduino Nano Connector Carrier
+  Mic:     INMP441 I2S microphone
+  Amp:     MAX98357A I2S amp with speaker
+  Storage: the board&#x27;s own built-in memory (no memory card needed)
+  Controls: Grove Dual Button (red = RECORD, green = PLAY), Grove SPEED knob,
+            record light (LED + resistor)
+
+  WIRING (carrier Grove ports, named by the pins they use)
+    A0/A1 port   -&gt; Dual Button   yellow A0 = red button, white A1 = green button
+    A2/A3 port   -&gt; SPEED knob    yellow A2
+    SCL/SDA port -&gt; mic           yellow A5 = SCK, white A4 = WS, red = VDD, black = GND
+    RX/TX port   -&gt; amp           yellow D0 = LRC, white D1 = BCL, red = V, black = G
+    Single wires -&gt; D5 = mic SD, D6 = amp DIN, D7 = resistor + LED, GND = mic L/R,
+                    GND = short leg of the LED
+    Carrier voltage switch must be on 3.3V.
+
+  HOW IT WORKS
+    Hold RECORD  -&gt; records your voice into the board&#x27;s RAM (up to 2 minutes).
+    Let go       -&gt; saves it to built-in memory. Wait for the beep!
+    Press PLAY   -&gt; plays it back. Press PLAY again to stop early.
+    SPEED knob   -&gt; middle = normal, right = faster + higher (chipmunk),
+                    left = slower + lower (giant). Works while it plays!
+
+  ARDUINO IDE SETTINGS (important!)
+    Tools &gt; Board            &gt; Arduino Nano ESP32
+    Tools &gt; Pin Numbering    &gt; By GPIO number (legacy)
+    Tools &gt; Partition Scheme &gt; With FAT partition (the default)
+    Then open Tools &gt; Serial Monitor at 115200 baud to see messages.
+*/
+
+#include &lt;FFat.h&gt;         // saves files in the board&#x27;s built-in memory
+#include &lt;driver/i2s.h&gt;   // moves sound in from the mic and out to the amp
+#include &lt;driver/gpio.h&gt;  // used to send the clock signals to a second set of pins
+#include &lt;soc/gpio_struct.h&gt;
+#include &lt;esp_rom_gpio.h&gt;
+
+// The sound hardware needs the chip&#x27;s own GPIO numbers, so this sketch
+// requires Tools &gt; Pin Numbering &gt; By GPIO number (legacy).
+#if defined(BOARD_HAS_PIN_REMAP) &amp;&amp; !defined(BOARD_USES_HW_GPIO_NUMBERS)
+#error &quot;Please set Tools &gt; Pin Numbering &gt; By GPIO number (legacy), then upload again.&quot;
+#endif
+
+// ---------------- Pins (names match the labels on the board) ----------------
+const int PIN_REC_BTN  = A0;   // red button   (Grove yellow wire)
+const int PIN_PLAY_BTN = A1;   // green button (Grove white wire)
+const int PIN_KNOB     = A2;   // SPEED knob   (Grove yellow wire)
+const int PIN_MIC_BCLK = A5;   // mic SCK      (Grove yellow wire)
+const int PIN_MIC_WS   = A4;   // mic WS       (Grove white wire)
+const int PIN_MIC_DATA = D5;   // mic SD       (gray wire; &quot;serial data&quot;, not SD card)
+const int PIN_AMP_YEL  = D0;   // amp port, Grove yellow wire (LRC)
+const int PIN_AMP_WHT  = D1;   // amp port, Grove white wire  (BCL)
+const int PIN_AMP_DATA = D6;   // amp DIN      (yellow jumper)
+const int PIN_LED      = D7;   // record light (through the resistor)
+
+// ---------------- Settings you can change (&quot;YOUR TURN&quot;) ----------------
+const int   SAMPLE_RATE    = 16000;   // measurements per second
+const int   MAX_SECONDS    = 120;     // longest recording
+const int   MIC_SLOT       = 0;       // if recordings are silent, change to 1
+const int   MIC_GAIN_SHIFT = 14;      // smaller = louder recording (try 12..15)
+const float VOLUME         = 0.3;     // playback volume, 0.0 to 1.0
+const float KNOB_ZONE      = 0.10;    // size of the &quot;normal speed&quot; zone each side of the middle
+const bool  KNOB_REVERSED  = false;   // true if turning right makes it slower
+const bool  AMP_CLOCKS_SWAPPED = true;  // no startup beep? try false
+const char* FILE_NAME      = &quot;/voice.wav&quot;;
+
+// ---------------- Internal stuff ----------------
+const i2s_port_t I2S_PORT = I2S_NUM_0;
+const int FRAMES = 256;               // frames per chunk (one frame = left + right)
+const int DMA_BUFFERS = 16;           // how many chunks the sound hardware can queue up
+const uint32_t MAX_SAMPLES = (uint32_t)SAMPLE_RATE * MAX_SECONDS;
+int32_t ioBuf[FRAMES * 2];            // 32-bit stereo chunk for I2S
+int16_t* recording = nullptr;         // your voice goes here (in RAM) while you talk
+bool storageOK = false;               // true when the built-in memory and RAM are ready
+
+// ---------------- Buttons with debounce ----------------
+struct Button {
+  int pin; bool stable; bool last; unsigned long changedAt;
+  void begin(int p) { pin = p; pinMode(pin, INPUT_PULLUP); stable = last = digitalRead(pin); changedAt = 0; }
+  // returns true once at the moment the button is pressed
+  bool pressed() {
+    bool now = digitalRead(pin);
+    if (now != last) { last = now; changedAt = millis(); }
+    if (millis() - changedAt &gt; 25 &amp;&amp; now != stable) {
+      stable = now;
+      if (stable == LOW) return true;     // pull-up: pressed reads LOW
+    }
+    return false;
+  }
+  bool isDown() { return digitalRead(pin) == LOW; }
+};
+Button recBtn, playBtn;
+
+// ---------------- I2S setup: one port, mic in + amp out, shared clocks ----------------
+// The mic and amp must share the same clocks but are plugged into different
+// Grove ports, so this copies a clock signal from one pin onto another pin.
+void copySignal(int fromPin, int toPin) {
+  uint32_t signal = GPIO.func_out_sel_cfg[fromPin].func_sel;
+  gpio_reset_pin((gpio_num_t)toPin);
+  gpio_set_direction((gpio_num_t)toPin, GPIO_MODE_OUTPUT);
+  esp_rom_gpio_connect_out_signal(toPin, signal, false, false);
+}
+
+void setupI2S() {
+  i2s_config_t cfg;
+  memset(&amp;cfg, 0, sizeof(cfg));
+  cfg.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX | I2S_MODE_RX);
+  cfg.sample_rate = SAMPLE_RATE;
+  cfg.bits_per_sample = I2S_BITS_PER_SAMPLE_32BIT;
+  cfg.channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT;
+  cfg.communication_format = I2S_COMM_FORMAT_STAND_I2S;
+  cfg.intr_alloc_flags = 0;
+  cfg.dma_buf_count = DMA_BUFFERS;
+  cfg.dma_buf_len = FRAMES;
+  cfg.use_apll = false;
+  cfg.tx_desc_auto_clear = true;      // send silence when we&#x27;re not playing
+
+  i2s_pin_config_t pins;
+  memset(&amp;pins, 0, sizeof(pins));
+  pins.mck_io_num = I2S_PIN_NO_CHANGE;
+  pins.bck_io_num = PIN_MIC_BCLK;
+  pins.ws_io_num = PIN_MIC_WS;
+  pins.data_out_num = PIN_AMP_DATA;
+  pins.data_in_num = PIN_MIC_DATA;
+
+  esp_err_t err = i2s_driver_install(I2S_PORT, &amp;cfg, 0, NULL);
+  if (err == ESP_OK) err = i2s_set_pin(I2S_PORT, &amp;pins);
+  if (err != ESP_OK) Serial.printf(&quot;I2S setup error %d\n&quot;, err);
+  copySignal(PIN_MIC_BCLK, AMP_CLOCKS_SWAPPED ? PIN_AMP_WHT : PIN_AMP_YEL);
+  copySignal(PIN_MIC_WS,   AMP_CLOCKS_SWAPPED ? PIN_AMP_YEL : PIN_AMP_WHT);
+  i2s_zero_dma_buffer(I2S_PORT);
+}
+
+// ---------------- WAV file header (44 bytes) ----------------
+void writeWavHeader(File &amp;f, uint32_t dataBytes) {
+  uint32_t byteRate = SAMPLE_RATE * 2;
+  uint8_t h[44] = {
+    &#x27;R&#x27;,&#x27;I&#x27;,&#x27;F&#x27;,&#x27;F&#x27;, 0,0,0,0, &#x27;W&#x27;,&#x27;A&#x27;,&#x27;V&#x27;,&#x27;E&#x27;, &#x27;f&#x27;,&#x27;m&#x27;,&#x27;t&#x27;,&#x27; &#x27;,
+    16,0,0,0, 1,0, 1,0,               // PCM, mono
+    0,0,0,0, 0,0,0,0, 2,0, 16,0,      // sample rate, byte rate, block align, 16-bit
+    &#x27;d&#x27;,&#x27;a&#x27;,&#x27;t&#x27;,&#x27;a&#x27;, 0,0,0,0 };
+  uint32_t riff = dataBytes + 36;
+  memcpy(h + 4, &amp;riff, 4);
+  uint32_t sr = SAMPLE_RATE; memcpy(h + 24, &amp;sr, 4);
+  memcpy(h + 28, &amp;byteRate, 4);
+  memcpy(h + 40, &amp;dataBytes, 4);
+  f.write(h, 44);
+}
+
+// ---------------- Little sounds so you know it&#x27;s alive ----------------
+void beep(int freq, int ms) {
+  int total = SAMPLE_RATE * ms / 1000;
+  float phase = 0, step = 2 * PI * freq / SAMPLE_RATE;
+  while (total &gt; 0) {
+    int n = min(total, FRAMES);
+    for (int i = 0; i &lt; n; i++) {
+      int32_t s = (int32_t)(sinf(phase) * 0.25f * 2147483647.0f);
+      ioBuf[2 * i] = s; ioBuf[2 * i + 1] = s;
+      phase += step;
+    }
+    size_t w; i2s_write(I2S_PORT, ioBuf, n * 8, &amp;w, portMAX_DELAY);
+    total -= n;
+  }
+}
+
+// ---------------- Save the recording from RAM to built-in memory ----------------
+// We do this AFTER recording, because writing to built-in memory briefly
+// freezes the chip, which would leave tiny gaps in your voice.
+bool saveRecording(uint32_t samples) {
+  FFat.remove(FILE_NAME);
+  File f = FFat.open(FILE_NAME, FILE_WRITE);
+  if (!f) { Serial.println(&quot;Couldn&#x27;t open the file to save.&quot;); return false; }
+
+  uint32_t dataBytes = samples * 2, done = 0;
+  writeWavHeader(f, dataBytes);
+  while (done &lt; dataBytes) {
+    uint32_t chunk = min((uint32_t)4096, dataBytes - done);
+    size_t n = f.write((uint8_t*)recording + done, chunk);
+    if (n == 0) break;
+    done += n;
+  }
+  f.close();
+  if (done &lt; dataBytes) { Serial.println(&quot;Save failed: is the built-in memory full?&quot;); return false; }
+  return true;
+}
+
+// ---------------- Record while RECORD is held ----------------
+void record() {
+  Serial.println(&quot;Recording... (let go of RECORD to stop)&quot;);
+  digitalWrite(PIN_LED, HIGH);
+
+  // throw away old sound sitting in the buffers
+  size_t got;
+  for (int i = 0; i &lt; DMA_BUFFERS; i++) i2s_read(I2S_PORT, ioBuf, sizeof(ioBuf), &amp;got, 50);
+
+  uint32_t count = 0;                             // samples recorded so far
+  float prevIn = 0, prevOut = 0;                  // for removing the DC offset
+  int peak = 0; unsigned long lastReport = millis();
+
+  while (recBtn.isDown() &amp;&amp; count + FRAMES &lt;= MAX_SAMPLES) {
+    i2s_read(I2S_PORT, ioBuf, sizeof(ioBuf), &amp;got, portMAX_DELAY);
+    int frames = got / 8;
+    for (int i = 0; i &lt; frames; i++) {
+      float x = (float)(ioBuf[2 * i + MIC_SLOT] &gt;&gt; MIC_GAIN_SHIFT);
+      float y = x - prevIn + 0.995f * prevOut;    // simple high-pass filter
+      prevIn = x; prevOut = y;
+      int s = (int)y;
+      if (s &gt; 32767) s = 32767;
+      if (s &lt; -32768) s = -32768;
+      recording[count++] = (int16_t)s;
+      if (abs(s) &gt; peak) peak = abs(s);
+    }
+    if (millis() - lastReport &gt; 500) {            // show the mic level
+      Serial.printf(&quot;  level %5d  %s\n&quot;, peak, peak &gt; 30000 ? &quot;(too loud: raise MIC_GAIN_SHIFT)&quot; : &quot;&quot;);
+      peak = 0; lastReport = millis();
+    }
+  }
+  digitalWrite(PIN_LED, LOW);
+
+  Serial.println(&quot;Saving... (wait for the beep)&quot;);
+  if (saveRecording(count)) {
+    Serial.printf(&quot;Saved %.1f seconds to %s\n&quot;, (float)count / SAMPLE_RATE, FILE_NAME);
+    beep(1320, 80);                               // high beep = saved
+  } else {
+    beep(220, 400);                               // long low beep = problem
+  }
+}
+
+// ---------------- Play back, with the SPEED knob ----------------
+float readSpeed() {
+  float k = analogRead(PIN_KNOB) / 4095.0f;        // 0.0 .. 1.0
+  if (KNOB_REVERSED) k = 1.0f - k;
+  if (fabsf(k - 0.5f) &lt; KNOB_ZONE) k = 0.5f;       // a &quot;normal speed&quot; zone in the middle
+  return powf(2.0f, (k - 0.5f) * 2.0f);            // 0.5x .. 1x .. 2x
+}
+
+void play() {
+  File f = FFat.open(FILE_NAME, FILE_READ);
+  if (!f || f.size() &lt;= 44) { Serial.println(&quot;Nothing recorded yet. Hold RECORD first!&quot;); if (f) f.close(); return; }
+
+  uint32_t total = (f.size() - 44) / 2;            // number of samples in the file
+  if (total &lt; 2) { f.close(); Serial.println(&quot;Recording too short.&quot;); return; }
+  const int BLK = 1024;
+  static int16_t blk[BLK];
+  uint32_t blkStart = 0; int blkLen = 0;
+  double pos = 0;
+  float speed = readSpeed();
+  bool ledOn = false; unsigned long lastBlink = 0;
+
+  auto loadBlock = [&amp;](uint32_t start) {
+    f.seek(44 + start * 2);
+    blkLen = f.read((uint8_t*)blk, BLK * 2) / 2;
+    blkStart = start;
+  };
+  loadBlock(0);
+  Serial.printf(&quot;Playing at %.2fx speed... (press PLAY to stop)\n&quot;, speed);
+
+  while (pos &lt; total - 1) {
+    if (playBtn.pressed()) { Serial.println(&quot;Stopped.&quot;); break; }
+    speed = 0.8f * speed + 0.2f * readSpeed();     // smooth knob changes
+
+    for (int i = 0; i &lt; FRAMES; i++) {
+      uint32_t idx = (uint32_t)pos;
+      if (idx + 1 &gt;= total) { ioBuf[2 * i] = ioBuf[2 * i + 1] = 0; continue; }
+      if (idx &lt; blkStart || idx + 1 &gt;= blkStart + blkLen) loadBlock(idx);
+      float frac = pos - idx;
+      float a = blk[idx - blkStart], b = blk[idx + 1 - blkStart];
+      float s = (a + (b - a) * frac) * VOLUME;      // blend neighbors for smooth sound
+      int32_t out = (int32_t)(s * 65536.0f);        // 16-bit -&gt; 32-bit
+      ioBuf[2 * i] = out; ioBuf[2 * i + 1] = out;   // same sound to both channels
+      pos += speed;
+    }
+    size_t w; i2s_write(I2S_PORT, ioBuf, sizeof(ioBuf), &amp;w, portMAX_DELAY);
+
+    if (millis() - lastBlink &gt; 200) { ledOn = !ledOn; digitalWrite(PIN_LED, ledOn); lastBlink = millis(); }
+  }
+  f.close();
+  digitalWrite(PIN_LED, LOW);
+  i2s_zero_dma_buffer(I2S_PORT);
+  Serial.println(&quot;Done playing.&quot;);
+}
+
+// ---------------- Start-up ----------------
+void setup() {
+  Serial.begin(115200);
+  delay(1500);                                     // time to open the Serial Monitor
+  Serial.println(&quot;\n=== Voice Deck (Grove version) ===&quot;);
+
+  pinMode(PIN_LED, OUTPUT);
+  recBtn.begin(PIN_REC_BTN);
+  playBtn.begin(PIN_PLAY_BTN);
+  analogReadResolution(12);
+
+  setupI2S();
+
+  // Get the built-in memory ready (for saving) and the extra RAM (for recording).
+  bool memoryOK = FFat.begin(true);                // true = set it up the first time
+  if (memoryOK) Serial.printf(&quot;Built-in memory OK (%u KB free)\n&quot;, (unsigned)(FFat.freeBytes() / 1024));
+  else Serial.println(&quot;Built-in memory failed. Check Tools &gt; Partition Scheme.&quot;);
+
+  recording = (int16_t*)ps_malloc(MAX_SAMPLES * 2);
+  if (recording) Serial.printf(&quot;Recording RAM OK (%d seconds)\n&quot;, MAX_SECONDS);
+  else Serial.println(&quot;Not enough RAM to record. Try a smaller MAX_SECONDS.&quot;);
+
+  storageOK = memoryOK &amp;&amp; recording;
+
+  Serial.printf(&quot;Buttons: red = %s, green = %s   Knob: %d of 4095\n&quot;,
+                recBtn.isDown() ? &quot;PRESSED&quot; : &quot;up&quot;, playBtn.isDown() ? &quot;PRESSED&quot; : &quot;up&quot;, analogRead(PIN_KNOB));
+
+  // Mic check: shows sound levels on both I2S channels for one second.
+  size_t got; long lvl[2] = {0, 0};
+  for (int r = 0; r &lt; 60; r++) {
+    i2s_read(I2S_PORT, ioBuf, sizeof(ioBuf), &amp;got, 100);
+    for (int i = 0; i &lt; (int)got / 8; i++)
+      for (int c = 0; c &lt; 2; c++) lvl[c] = max(lvl[c], (long)abs(ioBuf[2 * i + c] &gt;&gt; 16));
+  }
+  Serial.printf(&quot;Mic check: channel 0 = %ld, channel 1 = %ld (MIC_SLOT is %d)\n&quot;, lvl[0], lvl[1], MIC_SLOT);
+
+  beep(880, 120);                                   // &quot;I&#x27;m ready&quot; beep
+  for (int i = 0; i &lt; 3; i++) { digitalWrite(PIN_LED, HIGH); delay(80); digitalWrite(PIN_LED, LOW); delay(80); }
+  if (storageOK) Serial.println(&quot;Ready! Hold RECORD to record, press PLAY to listen, turn SPEED to change your voice.&quot;);
+}
+
+// ---------------- Main loop ----------------
+void loop() {
+  if (!storageOK) {                                 // fast blink = memory problem
+    digitalWrite(PIN_LED, (millis() / 100) % 2);
+    return;
+  }
+  if (recBtn.pressed()) record();
+  if (playBtn.pressed()) play();
+  delay(2);
+}</code></pre>
+
+<h2>How it works</h2>
+<h3>Your voice becomes a list of numbers</h3>
+<p>Sound is air moving back and forth. The microphone measures that movement 16,000 times a second, and the Arduino stores each measurement as a number. Two minutes of talking is 1,920,000 numbers.</p>
+<p>While you talk, the numbers go into the board’s memory (RAM). They’re saved to permanent storage after you let go, because saving briefly pauses the chip. If it saved while you were talking, there would be tiny gaps in your voice.</p>
+<h3>The knob changes the step size</h3>
+<p>To play the recording, the code walks through the list and sends each number to the amp. At normal speed it moves forward one number at a time. At double speed it moves two at a time, so the sound waves get squeezed together and the pitch goes up.</p>
+<pre tabindex="0"><code>float s = (a + (b - a) * frac) * VOLUME;
+pos += speed;</code></pre>
+<p><code>pos</code> is the place in the list, and <code>speed</code> is a number from 0.5 to 2. At a speed of 1.5, the code often lands between two numbers. The first line handles that by blending the neighbors, <code>a</code> and <code>b</code>. This is called interpolation, and it keeps the sound smooth.</p>
+<h3>The microphone and amp share a beat</h3>
+<p>Both parts use a system called I2S. Two clock signals tell them when each number starts and which one comes next. The microphone and amp are plugged into different ports, so <code>copySignal()</code> sends the same clocks to both.</p>
+
+<h2>What went wrong the first time</h2>
+<p>An earlier version saved recordings to a microSD card. The card wouldn’t connect, even after we reformatted it and checked every pin. We tested one thing at a time: the card, the wiring, the pin settings, then the board alone. When the card slot kept failing, we changed the code to save to the board’s built-in storage. It works, and it’s one less part to buy.</p>
+
+<h2>If something doesn’t work</h2>
+<ul><li><b>The code won’t compile:</b> Check the Pin Numbering setting in step 3.</li><li><b>No beep when it starts:</b> Check that D6 goes to DIN. Then check that yellow goes to LRC and white goes to BCL. If you’d rather not move the wires, change <code>AMP_CLOCKS_SWAPPED</code> to <code>false</code>.</li><li><b>It beeps, but recordings are silent:</b> Check D5 and the L/R wire on the microphone. If both are right, change <code>MIC_SLOT</code> to 1.</li><li><b>The light blinks fast and nothing works:</b> The board couldn’t get its storage or memory ready. Check the Partition Scheme setting.</li><li><b>A long, low beep after recording:</b> The recording didn’t save. Open the Serial Monitor at 115200 baud to see why.</li><li><b>Your voice sounds crackly:</b> The recording is too loud. Change <code>MIC_GAIN_SHIFT</code> to 15. If it’s too quiet, try 13.</li><li><b>Turning right makes it slower:</b> Change <code>KNOB_REVERSED</code> to <code>true</code>.</li></ul>
+
+<h2>Change it</h2>
+<ul><li>Raise <code>VOLUME</code> a little at a time. It starts at 0.3, and 1.0 is the loudest.</li><li>In <code>readSpeed()</code>, change <code>2.0f, (k</code> to <code>3.0f, (k</code>. The knob will go from one-third speed to triple speed.</li><li>Change the 880 in <code>beep(880, 120)</code> to give it a different startup note.</li><li>Play the recording backward. Hint: start <code>pos</code> at the end of the list and subtract <code>speed</code>. You’ll also need to change how the code loads each block and when the loop stops.</li></ul>
+</article>
+<section class="end"><div class="w g"><div><h2>New to electronics?</h2><p class="lead">The first unit of our online course is free, with no account to make. It covers what electricity is, volts, amps and ohms, short circuits, and series and parallel, all on screen.</p><div class="acts"><a class="btn" href="https://learn.rookiecircuits.com/">Start Unit 1</a><a class="btn alt" href="https://learn.rookiecircuits.com/memory-game/">Play our memory game</a></div></div></div></section></main>
+<footer><div class="w"><a class="logo" href="../index.html"><svg role="img" aria-label="Rookie Circuits home" xmlns="http://www.w3.org/2000/svg" viewBox="-24 -138 811.04 162"><g transform="translate(-26 -130)"><path d="M47.3 44A50 50 0 0 1 132.7 44Z" fill="#F0402F"/><path d="M57.3 43.5H142.7A50 50 0 0 1 149 60.5H51A50 50 0 0 1 57.3 43.5Z" fill="#F0402F"/><path d="M41 60H139A50 50 0 0 1 140 70V112H40V70A50 50 0 0 1 41 60Z" fill="#F0402F"/><rect x="30" y="110" width="120" height="18" rx="5" fill="#C22A1C"/><path d="M60 38A38 38 0 0 1 78 28" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><ellipse cx="72" cy="78" rx="8" ry="11" fill="#17203D"/><circle cx="75" cy="74" r="3" fill="#FFFFFF"/><ellipse cx="108" cy="78" rx="8" ry="11" fill="#17203D"/><circle cx="111" cy="74" r="3" fill="#FFFFFF"/><path d="M80 95Q90 104 100 95" fill="none" stroke="#17203D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M155.7 -22V-44.54V-70.58H167.85L168.12 -54.11H169.96Q170.61 -60.55 172.4 -64.37Q174.2 -68.18 177.55 -69.93Q180.91 -71.68 185.88 -71.68Q186.62 -71.68 187.54 -71.63Q188.46 -71.59 189.65 -71.4L189.1 -55.58Q187.63 -56.32 185.93 -56.55Q184.22 -56.78 182.94 -56.78Q179.35 -56.78 176.73 -55.4Q174.1 -54.02 172.59 -51.16Q171.07 -48.31 170.61 -43.99V-22ZM216.09 -20.71Q208.73 -20.71 203.07 -23.56Q197.42 -26.42 194.2 -32.12Q190.98 -37.82 190.98 -46.38Q190.98 -54.94 194.2 -60.59Q197.42 -66.25 203.12 -69.06Q208.82 -71.86 216.18 -71.86Q223.54 -71.86 229.25 -69.01Q234.95 -66.16 238.17 -60.5Q241.39 -54.84 241.39 -46.29Q241.39 -37.55 238.08 -31.84Q234.77 -26.14 229.02 -23.43Q223.27 -20.71 216.09 -20.71ZM216.55 -31.48Q219.86 -31.48 222.07 -32.99Q224.28 -34.51 225.38 -37.64Q226.49 -40.77 226.49 -45.37Q226.49 -50.24 225.29 -53.6Q224.1 -56.96 221.75 -58.75Q219.4 -60.55 215.72 -60.55Q212.6 -60.55 210.34 -59.03Q208.09 -57.51 206.98 -54.38Q205.88 -51.26 205.88 -46.56Q205.88 -39.02 208.69 -35.25Q211.49 -31.48 216.55 -31.48ZM269.4 -20.71Q262.04 -20.71 256.38 -23.56Q250.72 -26.42 247.5 -32.12Q244.28 -37.82 244.28 -46.38Q244.28 -54.94 247.5 -60.59Q250.72 -66.25 256.42 -69.06Q262.13 -71.86 269.49 -71.86Q276.85 -71.86 282.55 -69.01Q288.26 -66.16 291.48 -60.5Q294.7 -54.84 294.7 -46.29Q294.7 -37.55 291.38 -31.84Q288.07 -26.14 282.32 -23.43Q276.57 -20.71 269.4 -20.71ZM269.86 -31.48Q273.17 -31.48 275.38 -32.99Q277.58 -34.51 278.69 -37.64Q279.79 -40.77 279.79 -45.37Q279.79 -50.24 278.6 -53.6Q277.4 -56.96 275.05 -58.75Q272.71 -60.55 269.03 -60.55Q265.9 -60.55 263.65 -59.03Q261.39 -57.51 260.29 -54.38Q259.18 -51.26 259.18 -46.56Q259.18 -39.02 261.99 -35.25Q264.8 -31.48 269.86 -31.48ZM300.34 -22V-88.33H314.88V-51.72Q317.55 -53.65 319.89 -55.86Q322.24 -58.06 324.22 -60.46Q326.2 -62.85 327.81 -65.38Q329.42 -67.91 330.61 -70.58H347.54Q346.34 -66.99 344.23 -63.45Q342.11 -59.9 339.08 -56.91Q336.04 -53.92 331.85 -51.81Q327.67 -49.69 322.42 -48.96V-47.3Q329.05 -48.59 333.33 -47.35Q337.6 -46.1 340.18 -43.34Q342.76 -40.58 344.14 -36.9Q345.52 -33.22 346.44 -29.64L348.37 -22H332.27L331.35 -26.6Q330.43 -31.11 329.19 -34.33Q327.94 -37.55 325.64 -39.34Q323.34 -41.14 319.02 -41.14H314.88V-22ZM353 -22V-70.58H367.82V-22ZM360.46 -77.38Q356.22 -77.38 353.97 -79.18Q351.72 -80.97 351.72 -84.28Q351.72 -87.78 353.97 -89.57Q356.22 -91.37 360.46 -91.37Q364.78 -91.37 367.03 -89.57Q369.29 -87.78 369.29 -84.38Q369.29 -80.97 367.03 -79.18Q364.78 -77.38 360.46 -77.38ZM399.41 -20.71Q393.34 -20.71 388.55 -22.32Q383.77 -23.93 380.41 -27.06Q377.05 -30.19 375.3 -34.79Q373.56 -39.39 373.56 -45.37Q373.56 -51.16 375.26 -56.04Q376.96 -60.92 380.13 -64.46Q383.31 -68 387.95 -69.93Q392.6 -71.86 398.4 -71.86Q404.28 -71.86 408.75 -69.98Q413.21 -68.09 416.11 -64.41Q419 -60.73 420.38 -55.44Q421.76 -50.15 421.3 -43.34L383.31 -43.07V-50.8L412.84 -51.07L407.6 -47.48Q408.24 -52.08 407.04 -54.98Q405.85 -57.88 403.55 -59.21Q401.25 -60.55 398.58 -60.55Q395.36 -60.55 392.92 -58.8Q390.48 -57.05 389.1 -53.74Q387.72 -50.43 387.72 -45.64Q387.72 -38.1 390.99 -34.7Q394.26 -31.29 399.32 -31.29Q401.8 -31.29 403.46 -31.98Q405.11 -32.67 406.17 -33.73Q407.23 -34.79 407.83 -36.08Q408.42 -37.36 408.79 -38.56L421.67 -35.8Q420.94 -32.4 419.33 -29.64Q417.72 -26.88 415 -24.85Q412.29 -22.83 408.47 -21.77Q404.65 -20.71 399.41 -20.71ZM467.74 -20.71Q461.49 -20.71 456.7 -22.46Q451.92 -24.21 448.7 -27.47Q445.48 -30.74 443.78 -35.34Q442.08 -39.94 442.08 -45.64Q442.08 -51.53 443.78 -56.32Q445.48 -61.1 448.7 -64.6Q451.92 -68.09 456.61 -69.98Q461.3 -71.86 467.38 -71.86Q473.45 -71.86 477.86 -69.93Q482.28 -68 485.09 -64.5Q487.89 -61.01 488.9 -56.41L475.2 -51.81Q474.92 -54.84 473.72 -56.78Q472.53 -58.71 470.64 -59.58Q468.76 -60.46 466.55 -60.46Q464.25 -60.46 462.5 -59.54Q460.75 -58.62 459.56 -56.78Q458.36 -54.94 457.72 -52.31Q457.07 -49.69 457.07 -46.29Q457.07 -41.41 458.31 -38.15Q459.56 -34.88 461.99 -33.22Q464.43 -31.57 467.93 -31.57Q471.52 -31.57 473.54 -33.04Q475.56 -34.51 476.48 -36.67Q477.4 -38.84 477.59 -40.95L490.47 -38.1Q490.1 -34.7 488.67 -31.52Q487.25 -28.35 484.49 -25.91Q481.73 -23.47 477.63 -22.09Q473.54 -20.71 467.74 -20.71ZM494.37 -22V-70.58H509.18V-22ZM501.82 -77.38Q497.59 -77.38 495.33 -79.18Q493.08 -80.97 493.08 -84.28Q493.08 -87.78 495.33 -89.57Q497.59 -91.37 501.82 -91.37Q506.14 -91.37 508.4 -89.57Q510.65 -87.78 510.65 -84.38Q510.65 -80.97 508.4 -79.18Q506.14 -77.38 501.82 -77.38ZM517.68 -22V-44.54V-70.58H529.82L530.1 -54.11H531.94Q532.58 -60.55 534.38 -64.37Q536.17 -68.18 539.53 -69.93Q542.89 -71.68 547.86 -71.68Q548.59 -71.68 549.51 -71.63Q550.43 -71.59 551.63 -71.4L551.08 -55.58Q549.6 -56.32 547.9 -56.55Q546.2 -56.78 544.91 -56.78Q541.32 -56.78 538.7 -55.4Q536.08 -54.02 534.56 -51.16Q533.04 -48.31 532.58 -43.99V-22ZM578.62 -20.71Q572.36 -20.71 567.58 -22.46Q562.8 -24.21 559.58 -27.47Q556.36 -30.74 554.65 -35.34Q552.95 -39.94 552.95 -45.64Q552.95 -51.53 554.65 -56.32Q556.36 -61.1 559.58 -64.6Q562.8 -68.09 567.49 -69.98Q572.18 -71.86 578.25 -71.86Q584.32 -71.86 588.74 -69.93Q593.16 -68 595.96 -64.5Q598.77 -61.01 599.78 -56.41L586.07 -51.81Q585.8 -54.84 584.6 -56.78Q583.4 -58.71 581.52 -59.58Q579.63 -60.46 577.42 -60.46Q575.12 -60.46 573.38 -59.54Q571.63 -58.62 570.43 -56.78Q569.24 -54.94 568.59 -52.31Q567.95 -49.69 567.95 -46.29Q567.95 -41.41 569.19 -38.15Q570.43 -34.88 572.87 -33.22Q575.31 -31.57 578.8 -31.57Q582.39 -31.57 584.42 -33.04Q586.44 -34.51 587.36 -36.67Q588.28 -38.84 588.46 -40.95L601.34 -38.1Q600.98 -34.7 599.55 -31.52Q598.12 -28.35 595.36 -25.91Q592.6 -23.47 588.51 -22.09Q584.42 -20.71 578.62 -20.71ZM621.9 -20.71Q613.25 -20.71 608.88 -26.55Q604.51 -32.4 604.51 -44.36V-70.58H619.41V-46.29Q619.41 -39.48 621.44 -36.12Q623.46 -32.76 627.6 -32.76Q630.08 -32.76 631.88 -34.01Q633.67 -35.25 634.91 -37.5Q636.16 -39.76 636.75 -42.7Q637.35 -45.64 637.35 -49.14V-70.58H652.16V-41.69V-22H640.39L640.11 -37H638.27Q636.89 -31.29 634.82 -27.66Q632.75 -24.02 629.62 -22.37Q626.5 -20.71 621.9 -20.71ZM660.57 -22V-70.58H675.38V-22ZM668.02 -77.38Q663.79 -77.38 661.54 -79.18Q659.28 -80.97 659.28 -84.28Q659.28 -87.78 661.54 -89.57Q663.79 -91.37 668.02 -91.37Q672.35 -91.37 674.6 -89.57Q676.86 -87.78 676.86 -84.38Q676.86 -80.97 674.6 -79.18Q672.35 -77.38 668.02 -77.38ZM702.84 -20.8Q694.28 -20.8 690.23 -25.36Q686.18 -29.91 686.18 -39.94V-58.98H679.28L679.56 -70.48H684.53Q687.47 -70.58 688.99 -71.4Q690.51 -72.23 690.88 -74.53L692.07 -81.34H700.44V-70.58H712.13V-58.52H700.44V-40.58Q700.44 -37.46 701.96 -35.98Q703.48 -34.51 706.61 -34.51Q708.36 -34.51 709.92 -34.88Q711.48 -35.25 712.5 -35.89V-22.18Q709.55 -21.26 707.11 -21.03Q704.68 -20.8 702.84 -20.8ZM738.11 -20.71Q733.23 -20.71 729.28 -21.59Q725.32 -22.46 722.38 -24.12Q719.43 -25.77 717.55 -28.12Q715.66 -30.46 714.92 -33.32L725.96 -38.19Q726.61 -36.63 728.22 -35.02Q729.83 -33.41 732.54 -32.4Q735.26 -31.38 739.12 -31.38Q742.8 -31.38 744.87 -32.44Q746.94 -33.5 746.94 -35.52Q746.94 -37 745.79 -37.87Q744.64 -38.74 742.34 -39.43Q740.04 -40.12 736.64 -40.77Q733.14 -41.5 729.55 -42.47Q725.96 -43.44 722.84 -45.14Q719.71 -46.84 717.82 -49.65Q715.94 -52.45 715.94 -56.78Q715.94 -61.28 718.33 -64.64Q720.72 -68 725.46 -69.93Q730.2 -71.86 737 -71.86Q743.08 -71.86 747.68 -70.3Q752.28 -68.74 755.36 -65.84Q758.44 -62.94 759.64 -58.89L747.77 -54.66Q747.31 -56.68 745.88 -58.16Q744.46 -59.63 742.29 -60.41Q740.13 -61.19 737.19 -61.19Q733.6 -61.19 731.62 -60.09Q729.64 -58.98 729.64 -57.14Q729.64 -55.67 730.98 -54.71Q732.31 -53.74 734.8 -53.1Q737.28 -52.45 740.68 -51.72Q744.27 -50.98 747.81 -50.01Q751.36 -49.05 754.25 -47.44Q757.15 -45.83 758.85 -43.21Q760.56 -40.58 760.56 -36.44Q760.56 -31.57 757.98 -28.03Q755.4 -24.48 750.39 -22.6Q745.38 -20.71 738.11 -20.71Z" fill="#17203D"/></svg></a><a href="../lab/index.html">Rookie Lab</a><a href="../course/index.html">The course</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms and refunds</a><span>© 2026 Rookie Circuits, the homeschool electronics academy</span></div></footer>
+<script src="../config.js"></script><script src="../site.js"></script>
+<script>document.getElementById('copy').addEventListener('click',function(){var b=this;navigator.clipboard.writeText(document.getElementById('src').textContent).then(function(){b.textContent='Copied'},function(){b.textContent='Select the code below to copy it'})})</script></body></html>
